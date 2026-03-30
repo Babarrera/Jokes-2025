@@ -1,0 +1,77 @@
+# LIST - stores all joke punchlines
+jokes = [
+    "Calder police - I've been robbed!",
+    "You are welcome!",
+    "Nevermind, it's pointless!"
+]
+# LIST - stores available joke categories
+available_jokes = ["robbers", "tanks", "pencils"]
+# FUNCTION with PARAMETER - tells joke based on category
+def tell_joke(category):
+    # Displays a knock-knock joke based on the category parameter.
+    # Different execution paths occur based on the category value.
+    # ITERATION - for loop to display knock-knock setup
+    setup = ["Knock Knock? "]
+    for line in setup:
+        input(line)  
+    # SELECTION - different paths based on PARAMETER value
+        if category == "robbers":
+            input("Calder... ")
+            print(jokes[0])
+            # Remove from available jokes list
+            if "robbers" in available_jokes:
+                available_jokes.remove("robbers")
+        elif category == "tanks":
+            input("Tank... ")
+            print(jokes[1])
+            # Remove from available jokes list
+            if "tanks" in available_jokes:
+                available_jokes.remove("tanks")
+        else:
+            input("Broken pencil... ")
+            print(jokes[2])
+            # Remove from available jokes list
+            if "pencils" in available_jokes:
+                available_jokes.remove("pencils")
+## Changed
+# FUNCTION with PARAMETER - handles rating and feedback
+def get_feedback(user_response):
+    # Collects user rating and recommendation based on their response.
+    # Different execution paths occur based on the user_response parameter.
+    # SELECTION - different paths based on PARAMETER value
+    if user_response == "finished":
+        # INPUT
+        rating = int(input("Rate our game 1-10: ")) # User rates the game
+        # OUTPUT
+        print(f"You gave us {rating * 10}% satisfaction!") # Displays satisfaction percentage
+        # INPUT and SELECTION
+        recommend = input("Recommend to a friend? (yes/no) ") # Asks for recommendation
+        if recommend == "yes":
+            print("Thanks!") # Thanks the user
+        else:
+            print("We'll improve!") # Acknowledges feedback
+# Main program
+print("Welcome to the Knock-Knock Joke Game!") # Welcomes the user
+# INPUT
+want_joke = input("Do you want to hear a joke? (yes/no) ") # Asks if the user wants a joke
+# SELECTION
+if want_joke == "no":
+    print("Okay, suit yourself!") # If no, exit the game
+else:
+    # ITERATION - while loop allows multiple jokes
+    while want_joke == "yes":
+        # Show available jokes
+        if len(available_jokes) > 0:
+            print(f"Available jokes: {', '.join(available_jokes)}")
+            # INPUT
+            choice = input("Choose a joke: ") # User chooses a joke category
+            # FUNCTION CALL with PARAMETER
+            tell_joke(choice) # Calls the function to tell the joke
+            # INPUT
+            want_joke = input("Another joke? (yes/finished) ") # Asks if the user wants another joke
+        else:
+            print("You've heard all the jokes!")
+            want_joke = "finished"
+    # FUNCTION CALL with PARAMETER
+    get_feedback(want_joke) # Calls the function to get user feedback
+
